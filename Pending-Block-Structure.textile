@@ -1,3 +1,4 @@
+"getBlock":https://web3js.readthedocs.io/en/v1.2.0/web3-eth.html#getblock("pending") gives pending TXs in block.
 <pre><code>
 await web3.eth.getBlock("pending", true, function(error,result){
     console.log(result);
