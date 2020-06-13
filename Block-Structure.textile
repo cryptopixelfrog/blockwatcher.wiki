@@ -1,3 +1,4 @@
+<h2>Pending Block Structure</h2>
 "getBlock":https://web3js.readthedocs.io/en/v1.2.0/web3-eth.html#getblock("pending") gives pending TXs in block.
 <pre><code>
 await web3.eth.getBlock("pending", true, function(error,result){
@@ -31,4 +32,25 @@ await web3.eth.getBlock("pending", true, function(error,result){
     timestamp: 1591397776,
     totalDifficulty: null,
     transactions: [....]
+</code></pre>
+
+<h2>Pending TX structure</h2>
+console.log(pendingTxs);
+<pre><code>
+  {
+    blockHash: '0x95e611b521ad1b2a133ed2f57a41985262d373e9d3b783ce08377d3ee35fbecb',
+    blockNumber: 10208394,
+    from: '0x243740D663F78516bdB3A843448390d223882C8c',
+    gas: 500000,
+    gasPrice: '20900000000',
+    hash: '0xdea4498d894667164d849e67985d37286524f0cdd22e61604cad2ee1c386f993',
+    input: '0xc89e4361f8e9677a099b6856abec0fe48a5fa69c71872ed9689c49c00000000000000000000000000000000000000000000000006aae88e491d4f94b030adfbf0ca04a16bfcfac0124fa88e5c1265825e26d441ef693dff20b25aace33740f8a38ad17d1adcdbe3775338d1470fd6f00f77802d6f0bb2a45110f819e908a915237d652ac7c5aa803fe3eb37c105800842001f759d295ecfb2158a4cb0000000000000000000000000000000000000000',
+    nonce: 316,
+    r: '0x35fe4443b4d66b5e30c43ce474671e202e989a1c02d18291564518786a2ad0ae',
+    s: '0x580a5b7191b5bdf030b5d6dee8695609cb55d4f5ba5524d422f5fcd0a0da5c9',
+    to: '0x860bd2dba9Cd475A61E6d1b45e16c365F6D78F66',
+    transactionIndex: 99,
+    v: '0x26',
+    value: '0'
+  }
 </code></pre>
