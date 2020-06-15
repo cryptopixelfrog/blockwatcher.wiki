@@ -70,7 +70,10 @@ at block: 0 (Wed Dec 31 1969 16:00:00 GMT-0800 (PST))
 </code></pre>
 
 <h1>Monitoring Sync</h1>
-# Go to Geth console
+# Log
+<pre><code>INFO [06-03|08:56:21.030] Imported new block headers               count=1    elapsed=6.462ms     number=10193741 hash="0dce9e…d7c188"</code></pre>number is number of block that start syncing.
+<pre><code>INFO [06-03|08:56:22.673] Imported new state entries               count=206  elapsed="138.535µs" processed=516996467 pending=11752 retry=0   duplicate=563 unexpected=2669</code></pre>This is the “state trie download”
+<pre><code>INFO [06-03|16:32:56.745] Fast sync complete, auto disabling </code></pre>yay, finally, fast sync is completed.
 # Run
 <pre><code>> eth.syncing.highestBlock - eth.syncing.currentBlock
 82 <- this is remaining block to sync
@@ -82,3 +85,22 @@ NaN <- this means, the syncing block is done!
 NaN <- this means, the syncing states is done!
 </code></pre>
 
+<h1>Debug Tips</h1>
+<pre><code>Fatal: Error starting protocol stack: listen unix /Volumes/SSD/Ethereum/geth.ipc: bind: invalid argument</code></pre>SSD was ExFat format, I formatted the SSD as MacOS, then re-synced.
+<pre><code>^CWARN [06-12|20:09:08.854] Already shutting down, interrupt more to panic. times=9</code></pre>Trying to quit the Geth sync, but got above warning. If you keep push Control+c, then the Geth db will corrupt. You will need to just wait until the Geth stop syncing.
+
+<h1>Ref</h1>
+https://kauri.io/running-an-ethereum-full-node-on-a-raspberrypi-4-m/9695fcca217f46feb355245275835fc0/a
+https://ethereum.stackexchange.com/questions/11233/how-to-check-my-sync-status-on-geth-1-5-5-raspberry-pi-3
+https://github.com/ethereum/go-ethereum/issues/15001#issuecomment-370732526
+https://medium.com/better-programming/run-an-ethereum-node-on-linux-late-2019-b37a1d35800e
+https://kauri.io/running-an-ethereum-full-node-on-a-raspberrypi-4-m/9695fcca217f46feb355245275835fc0/a
+https://www.sitepoint.com/an-introduction-to-geth-and-running-ethereum-nodes/
+https://bitfalls.com/2018/03/26/connecting-myetherwallet-mist-metamask-private-blockchain/
+https://www.freecodecamp.org/news/ethereum-69-how-to-set-up-a-fully-synced-blockchain-node-in-10-mins-f6318d7aad40/
+https://www.xfinity.com/support/articles/view-change-wifi-password
+https://github.com/ethereum/go-ethereum/wiki/Command-Line-Options
+https://medium.com/@tina26919742/beginners-guide-to-ethereum-4-connect-ethereum-nodes-on-different-machines-8bbb03ac0168
+https://ethereum.stackexchange.com/questions/3163/how-can-i-expose-geths-rpc-server-to-external-connections
+https://www.freecodecamp.org/news/how-to-sync-an-ethereum-node-using-geth-and-ethereum-wallet-81423d42a583/
+https://medium.com/@mswezey/2019ethereumfullnode-ba6e05ebf363
