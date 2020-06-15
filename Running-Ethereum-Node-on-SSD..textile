@@ -62,7 +62,6 @@ At first, you will need to decide what sync mode you want, where you will store 
 <pre><code>$geth attach /Volumes/SSD/Ethereum/geth.ipc
 </code></pre>You can just type $geth attach, but if you have multiple nodes on your machine and have multiple Ethereum data directories, then you need to point full path of geth ipc.
 <pre><code>Welcome to the Geth JavaScript console!
-
 instance: Geth/v1.9.14-stable/darwin-amd64/go1.14.2
 at block: 0 (Wed Dec 31 1969 16:00:00 GMT-0800 (PST))
  datadir: /Volumes/SSD/Ethereum
