@@ -1,0 +1,84 @@
+<h1>Install Go, Ethereum</h1>
+# Download Go at https://golang.org/dl/ and install.
+# Add Go path in profile
+<pre><code>$ sudo vim /etc/profile
+// Add
+export PATH=$PATH:/usr/local/go/bin
+</code></pre>
+# Confirm go version
+<pre><code>$go version
+go version go1.14.3 darwin/amd64
+</code></pre>
+# Install ethereum via brew
+<pre><code>$ brew --version
+Homebrew 2.2.9
+Homebrew/homebrew-core (git revision 00f1f; last commit 2020-03-09)
+Homebrew/homebrew-cask (git revision 6e969; last commit 2020-03-09)
+$ brew update
+$ brew tap ethereum/ethereum
+$ brew install ethereum
+</code></pre>
+# Check Geth version
+<pre><code>$ geth version
+Geth
+Version: 1.9.14-stable
+Architecture: amd64
+Protocol Versions: [65 64 63]
+Go Version: go1.14.2
+Operating System: darwin
+GOPATH=
+GOROOT=/usr/local/Cellar/go/1.14.2_1/libexec
+</code></pre>
+
+<h1>Setting SSD</h1>
+So based on etherscane, the Geth node is about 380GB(6.15.2020) - https://etherscan.io/chartsync/chaindefault. I ordered "SanDisk 500GB Extreme Portable External SSD":https://shop.westerndigital.com/products/portable-drives/sandisk-extreme-usb-3-1-ssd#SDSSDE60-500G-G25. As first time node owner, I started with 500GB instead of larger storage, since I think once my experiment of setting own node and building Dapp on it is successful, then moving on larger storage is what I want.
+
+# Mount the SSD, and check it's capacity.
+<pre><code>$ df -h
+Filesystem      Size   Used  Avail Capacity iused               ifree %iused  Mounted on
+/dev/disk1s1   113Gi   97Gi  6.3Gi    94% 3420356 9223372036851355451    0%   /
+devfs          189Ki  189Ki    0Bi   100%     652                   0  100%   /dev
+/dev/disk1s4   113Gi  8.0Gi  6.3Gi    56%       7 9223372036854775800    0%   /private/var/vm
+map -hosts       0Bi    0Bi    0Bi   100%       0                   0  100%   /net
+map auto_home    0Bi    0Bi    0Bi   100%       0                   0  100%   /home
+/dev/disk2s1   466Gi  221Gi  245Gi    48%   49935          4294917344    0%   /Volumes/SSD
+/dev/disk1s3   113Gi  982Mi  6.3Gi    14%      42 9223372036854775765    0%   /Volumes/Recovery//
+</code></pre>The /dev/disk2s1 is SSD that we will store the blockchain data.
+
+<h1>Sync</h1>
+# Set command line options
+At first, you will need to decide what sync mode you want, where you will store the blockchain data. You will be able to figure out other options later via the reference links that I post at the end of page.   
+<pre><code>$ geth --syncmode fast --datadir /Volumes/SSD/Ethereum --rpc --rpccorsdomain=* --port 30303 --graphql --cache=2048</code></pre>Those are options to consider.
+--syncmode fast : check out from the most recent block, then switch to full sync.
+--datadir /Volumes/SSD/Ethereum : location of external SSD
+--rpc : this will be deprecated on new version of Geth
+--rpccorsdomain=* : this will be deprecated on new version of Geth
+--port 30303 : communication port
+--graphql
+--graphql.corsdomain=*
+--cache=2048 : set buffer to 2GB to speed up the sync
+# Run above command line on terminal, then you will be able to see log of sync.
+# Open new terminal to attach Geth console.
+<pre><code>$geth attach /Volumes/SSD/Ethereum/geth.ipc
+</code></pre>You can just type $geth attach, but if you have multiple nodes on your machine and have multiple Ethereum data directories, then you need to point full path of geth ipc.
+<pre><code>Welcome to the Geth JavaScript console!
+
+instance: Geth/v1.9.14-stable/darwin-amd64/go1.14.2
+at block: 0 (Wed Dec 31 1969 16:00:00 GMT-0800 (PST))
+ datadir: /Volumes/SSD/Ethereum
+ modules: admin:1.0 debug:1.0 eth:1.0 ethash:1.0 miner:1.0 net:1.0 personal:1.0 rpc:1.0 txpool:1.0 web3:1.0
+</code></pre>
+
+<h1>Monitoring Sync</h1>
+# Go to Geth console
+# Run
+<pre><code>> eth.syncing.highestBlock - eth.syncing.currentBlock
+82 <- this is remaining block to sync
+> eth.syncing.knownStates - eth.syncing.pulledStates
+2573 <- this is remaining stats to sync
+> eth.syncing.highestBlock - eth.syncing.currentBlock
+NaN <- this means, the syncing block is done!
+> eth.syncing.knownStates - eth.syncing.pullStates
+NaN <- this means, the syncing states is done!
+</code></pre>
+
